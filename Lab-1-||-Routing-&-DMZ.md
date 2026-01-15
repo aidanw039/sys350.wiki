@@ -37,4 +37,36 @@ set nat source rule 10 translation address masquerade
 ```
  - this allows me to ping 8.8.8.8 from the rocky vm, but not do any nameserver lookups: (deliverable 3) 
 ![deliverable 3](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d3.png)
+
+### Allowing dns lookups on DMZ 
+ - to allow dns lookups on DMZ, i added a dns forwarding listener on the dg for dmz, allowed lookups on any device on the dmz, and turned it on 
+ - cli entries for the above:
+ ```
+configure
+set service dns forwarding listen-address 172.16.50.2
+set service dns forwarding allow-from 172.16.50.0/29
+set service dns forwarding system
+commit
+save
+exit
+ ```
+ - Proof of dns lookups on web01:
+![Deliverable 4](https://github.com/aidanw039/SYS350/blob/main/Lab1/deliverable/SEC350-lab1-d4.png)
 ---
+## Step 4: Configuring log01
+ - As with web01, i configured the hostname to be log01-aidanh, setup my local superuser, and added it to the dmz network with an IP ending in .5
+ - deliverable 5: `ip a && ping -c1 google.com`
+![Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-d5.png)
+---
+## Step 5: Configuring/Testing httpd on web01
+ - installed httpd using `sudo dnf install httpd`
+ - enabled/started it with `sudo systemctl {enable,start} httpd`
+ - allowed http{,s} traffic flow through web01's firewall with the following commands 
+```
+sudo firewall-cmd --permanent --add-port=80/tcp 
+sudo firewall-cmd --permanent --add-port=443/tcp
+sudo firewall-cmd --reload
+```
+
+
+
