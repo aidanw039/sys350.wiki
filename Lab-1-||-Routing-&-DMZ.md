@@ -36,5 +36,5 @@ set nat source rule 10 source address 172.16.50.0/29
 set nat source rule 10 translation address masquerade
 ```
  - this allows me to ping 8.8.8.8 from the rocky vm, but not do any nameserver lookups: (deliverable 3) 
-![deliverable 3])[https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d3.png]
+![deliverable 3](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d3.png)
 ---
