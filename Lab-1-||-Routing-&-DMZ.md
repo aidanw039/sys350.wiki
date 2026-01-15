@@ -23,4 +23,18 @@
 - added 10.0.17.2 as default gateway & dns server.
 - Lab 1 Deliverable 2: 
 ![Lab 1 Deliverable 1](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d2.png)
-
+--- 
+## Step 3: configuring web01
+- added a network adapter using the dmz bridge 
+- added user `aidan` using the wheel group for access to sudo
+- set hostname to web01-aidanh
+- using nmtui added a manual connection to use specified ip 
+- switched over to fw01, i added a nat source rule to allow for nat translations on the 172.16.50.0/29 subnet (DMZ)
+```set nat source rule 10 description "NAT FROM DMZ to WAN"
+set nat source rule 10 outbound-interface name eth0
+set nat source rule 10 source address 172.16.50.0/29
+set nat source rule 10 translation address masquerade
+```
+ - this allows me to ping 8.8.8.8 from the rocky vm, but not do any nameserver lookups: (deliverable 3) 
+![deliverable 3])[https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d3.png]
+---
