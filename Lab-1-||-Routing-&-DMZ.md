@@ -86,6 +86,10 @@ sudo systemctl start rsyslog
 - then, tailing `/var/log/messages` on log01, and using `logger` on web01, i was able to get the following:
  ![Deliverable 7](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d7.png)
 ---
+## Step 7 Additional testing:
+- ssh rw1 -> web01 -> log01
+![deliverable 8](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/sec350-lab1-d8.png)
+---
 # Current Network Diagram
 [Online viewable version](https://asciiflow.com/#/share/eJztWEFrwjAU%2FislZ61Nbe30trGNDbYhTiiMXjobpuDqaDuxiDA87%2BBBhocdd9xP2K%2FxlyzqsFaT2jYROmwINv1Cvi%2Fvmffy6BDY5jMCNeD6blmVil3zERZtCxRA1%2FSRgyeGBugjx%2B30bAPU5IIBBvhZ1TQ88hdIVcIjDw08%2FGIAYbfNp%2B%2Fz6VvCPiEQ7W2GYRP1xzGgjPPrp3ela9tDjo28%2F7j%2Fg%2FJPKYfom36%2BZvz0g32kMipnz9lXw0RpMl6CTKA%2Bps4xKXzSTfgShIYOi2bHMu02P8WwTVASJRFqIqwcSoEyx0uBltwY0lpGTnxa9lQFRWT%2F%2BOHHFiswl1ZQHIG8trS474mTMd1H51%2FHA6yUZIU%2F%2F56W81%2FqUpDzDsAf3Y6SH2oyzv8iVCVRXh%2F6P3CFVZn4lzELhZvtmMWoLJzfPqTcf6LMz94jquWUF030TZDYKRll5%2FI3JXJ%2B3LVxbaCaRnLcBnqk%2FPT6g1ZGTNKtSr0%2FbGG953huLWQzEWfROJFKXutlV0OFSjDBqKEo5RDXpsarxUeDgBBxFo175PQ7LbRy%2FYbGNs6icdVs1i2CHQ3Xd7u9Jy52EBDuvso1co1DaOgXZ9ufG5a%2FODZCOItGUFaWQxoBrmbfV0lLmlm6VQYYgdEvOHEbrA%3D%3D)
 ```
