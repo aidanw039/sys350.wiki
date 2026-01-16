@@ -59,6 +59,7 @@ exit
 ![Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-d5.png)
 ---
 ## Step 5: Configuring/Testing httpd on web01
+### Installation / Configuration
  - installed httpd using `sudo dnf install httpd`
  - enabled/started it with `sudo systemctl {enable,start} httpd`
  - allowed http{,s} traffic flow through web01's firewall with the following commands 
@@ -67,6 +68,23 @@ sudo firewall-cmd --permanent --add-port=80/tcp
 sudo firewall-cmd --permanent --add-port=443/tcp
 sudo firewall-cmd --reload
 ```
-
-
-
+### Testing 
+ - added route to web01 with `ip route add 172.16.50.0/29 via 10.0.17.116` 
+ - Loaded page: 
+ ![Deliverable 6](htps://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-d6.png)
+---
+## Step 6: Configuring rsyslog services on log01
+ - Rsyslog was not installed on the vm, so I installed / enabled it with 
+```
+sudo dnf install rsyslog
+sudo systemctl enable rsyslog
+sudo systemctl start rsyslog 
+```
+ - to allow for logs to be received,  un-commented the first few lines and restart the server.
+### testing rsyslog
+- to test the rsyslog server, i install rsyslog again on web01 and add the following line in /etc/rsyslog.d/sec350.conf: `user.notice @172.16.50.5`
+- then, tailing `/var/log/messages` on log01, and using `logger` on web01, i was able to get the following:
+ ![Deliverable 7](htps://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-d7.png)
+---
+# Current Network Diagram
+![Lab01-Network Diagram](htps://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-networkDiagram.png)
