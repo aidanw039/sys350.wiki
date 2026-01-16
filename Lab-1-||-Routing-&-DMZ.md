@@ -87,4 +87,63 @@ sudo systemctl start rsyslog
  ![Deliverable 7](htps://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-d7.png)
 ---
 # Current Network Diagram
-![Lab01-Network Diagram](htps://github.com/aidanw039/sys350/blob/main/Lab1/deliverable/SEC350-lab1-networkDiagram.png)
+```
+                   ┌────────────────┐                                                    
+                   │                │                                                    
+                   │                │                                                    
+                   │  WAN/Internet  │                                                    
+                   │                │                                                    
+                   │                │                                                    
+                   └───────┬────────┘                                                    
+                           │                                                             
+                           │                                                             
+                           │                                                             
+                           │                                                             
+                           │                                                             
+                           │                                                             
+                           │        ┌──────────────┐                                     
+                           │        │              │                                     
+                           ├────────┤  RW1-aidanh  │                                     
+                           │        │  10.0.17.16  │                                     
+                           │        │              │                                     
+                           │        └──────────────┘                                     
+                           │                                                             
+                           │                                                             
+┌──────────────────────────▼────────────────────────┐                                    
+│                      eth0 WAN                     │                                    
+│                    10.0.17.116/24                 │                                    
+│                                                   │                                    
+│                                                   │                                    
+│                                                   │                                    
+│                     FW01-aidanh                   │                                    
+│                                                   │                                    
+│                                                   │                                    
+│                                                   │                                    
+│        172.16.150.2/24      172.16.50.2/29        │                                    
+│          eth1 LAN              eth2 DMZ           │                                    
+└────────────────────────────────────┬──────────────┘                                    
+                                     │                                                   
+                                     │                                                   
+                                     └──────────────────────┬───────────────────┬────────
+                                                            │                   │        
+                                                            │                   │        
+                                                            │                   │        
+                                                    ┌───────┼───────┐   ┌───────┼───────┐
+                                                    │  Ports:       │   │  Ports:       │
+                                                    │  80/tcp       │   │  514/tcp      │
+                                                    │  443/tcp      │   │  514/udp      │
+                                                    │               │   │               │
+                                                    │  Services:    │   │  Services:    │
+                                                    │  HTTPd        │   │  Rsyslog      │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │               │   │               │
+                                                    │  WEB1-aidanh  │   │  log1-aidanh  │
+                                                    │  172.16.50.3  │   │  172.16.50.5  │
+                                                    │               │   │               │
+                                                    └───────────────┘   └───────────────┘
+```
