@@ -4,13 +4,13 @@
 ### Step 1: configuring rw01
 to combat the issue of rsyslog logging not being verbose enough with the time, i edited the main (`/etc/rsyslog.conf`) config file to use high percision timestamps by commenting out the directive to use the traditional timestamp format
 Deliverable 1: 
-![Lab 2 Deliverable 1](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d1.png)
+![Lab 2 Deliverable 1](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d1.png)
 ### Step 2: configuring web01 & log01
 Repeated step one on `web01` and `log01`, and reloaded all services
 Shown in web01: 
-![Lab 2 Deliverable 2](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d2.png)
+![Lab 2 Deliverable 2](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d2.png)
 Shown in Log01:
-![Lab 2 Deliverable 3](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d3.png)
+![Lab 2 Deliverable 3](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d3.png)
 ---
 ## Part 2: Setting up mgmt01
 ### Step 1: finish setting up LAN
@@ -34,9 +34,9 @@ As with the other devices thusforth added to the network I:
  - Configured hostname to be `mgmt01-aidanh`
  - added user with `sudo` group
 This time as well, I downloaded and configured Chrome Remote Desktop so i can more readily access the computer from any web browser:
-![Lab 2 Deliverable 4](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d4.png)
+![Lab 2 Deliverable 4](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d4.png)
 ---
 ## Part 3: Log organization
 ### Step 1: Further log01 configuration shenanigans:
 I first disabled the prior modifications that I made to `/etc/rsyslog.conf` that enabled listening on 514/tcp&udp to replace it with the drop-in configuration. I then download & added said drop-in configuration file under `/etc/rsyslog.d/03-sec350.conf`. Finished with a standard restart of the `rsyslog` daemon. Testing was the same as with last lab by using `logger -t testing testingTesting123` on web01 to try sending a new notice to log01 in the new locations. 
-![Lab 2 Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d5.png)
+![Lab 2 Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d5.png)
