@@ -28,3 +28,15 @@ save
 exit
 ```
 ### Step 2: Set up mgmt01 itself
+As with the other devices thusforth added to the network I: 
+ - Added a network adapter to the VM using the LAN bridge to put it on the right network
+ - Configured a static IP/Gateway/DNS to match those given in the IP assignment sheet
+ - Configured hostname to be `mgmt01-aidanh`
+ - added user with `sudo` group
+This time as well, I downloaded and configured Chrome Remote Desktop so i can more readily access the computer from any web browser:
+![Lab 2 Deliverable 4](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d4.png)
+---
+## Part 3: Log organization
+### Step 1: Further log01 configuration shenanigans:
+I first disabled the prior modifications that I made to `/etc/rsyslog.conf` that enabled listening on 514/tcp&udp to replace it with the drop-in configuration. I then download & added said drop-in configuration file under `/etc/rsyslog.d/03-sec350.conf`. Finished with a standard restart of the `rsyslog` daemon. Testing was the same as with last lab by using `logger -t testing testingTesting123` on web01 to try sending a new notice to log01 in the new locations. 
+![Lab 2 Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverable/sec350-lab2-d5.png)
