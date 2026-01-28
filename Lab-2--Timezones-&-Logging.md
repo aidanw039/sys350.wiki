@@ -40,3 +40,19 @@ This time as well, I downloaded and configured Chrome Remote Desktop so i can mo
 ### Step 1: Further log01 configuration shenanigans:
 I first disabled the prior modifications that I made to `/etc/rsyslog.conf` that enabled listening on 514/tcp&udp to replace it with the drop-in configuration. I then download & added said drop-in configuration file under `/etc/rsyslog.d/03-sec350.conf`. Finished with a standard restart of the `rsyslog` daemon. Testing was the same as with last lab by using `logger -t testing testingTesting123` on web01 to try sending a new notice to log01 in the new locations. 
 ![Lab 2 Deliverable 5](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d5.png)
+## Part 4: logging auth events
+### Step 1: changing web01 config again
+yet again i ended up changing the `/etc/rsylog.d/sec-350.conf` on `web01-aidanh` to add the following line to log any authpriv events to `log01-aidanh`: `authpriv.* @172.16.50.5` To test, I tried logging into web01 from rw01 but made sure to fail the password check a few times: 
+![Lab 2 Deliverable 6](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d6.png) 
+## Part 5: logging auth events on fw01:
+### step 1: changing default password: 
+I ended up changing the default password on the vyos account for some basic security measures, which was done with the following commands:
+```
+configure 
+set system login user vyos authentication plaintext-password "imNotTellingYouMyPasswordWhatKindOfFoolDoYoTakeMeForLol"
+commit
+save
+```
+### Step 2: configuring syslog:
+Whilst the recomended steps were to configure it using `set system syslog remote ....`, I ended up adding the same `/etc/rsyslog.d/03-sec350.conf` file as was on `web01-aidanh`. I Restarted the service and tested by failing to log in a few times, checking the logs from mgmt01 logged into log01:
+![Lab 2 Deliverable 7](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d8.png)
