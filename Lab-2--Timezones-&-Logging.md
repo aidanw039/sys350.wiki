@@ -56,3 +56,80 @@ save
 ### Step 2: configuring syslog:
 Whilst the recomended steps were to configure it using `set system syslog remote ....`, I ended up adding the same `/etc/rsyslog.d/03-sec350.conf` file as was on `web01-aidanh`. I Restarted the service and tested by failing to log in a few times, checking the logs from mgmt01 logged into log01:
 ![Lab 2 Deliverable 7](https://github.com/aidanw039/sys350/blob/main/Lab2/deliverables/sec350-lab2-d8.png)
+
+
+--- 
+# Adding ssh-keybased authentation to mgmt01, web01, fw01, log01.
+While I forgot to explicitly mention in for the various steps, I also ended up adding ssh-keys to each of the authorized user accounts (all `aidan`), by doing the following: 
+```
+ssh-keygen # default path, with password
+ssh-copy-id aidan@(ip of one of the other machines)  # repeat for every other machine
+# editing /etc/ssh/sshd_config
+sed -e "s/.?PasswordAuthentication.*/PasswordAuthentication no/" -i /etc/ssh/sshd_config # disables any non-pubkey logins
+sed -e "s/.?PermitRootLogin.*/PermitRootLogin no/" -i /etc/ssh/sshd_config # Completely disable logging in by root
+```
+repeat for each machine
+
+--- 
+# New Network Diagram
+[Network Diagram viewable as txt](https://raw.githubusercontent.com/aidanw039/sys350/refs/heads/main/Lab2/networkDiagram.txt)
+```
+                              ┌────────────────┐                                                    
+                              │                │                                                    
+                              │                │                                                    
+                              │  WAN/Internet  │                                                    
+                              │                │                                                    
+                              │                │                                                    
+                              └───────┬────────┘                                                    
+                                      │                                                             
+                                      │                                                             
+                                      │                                                             
+                                      │                                                             
+                                      │                                                             
+                                      │                                                             
+                                      │        ┌──────────────┐                                     
+                                      │        │              │                                     
+                                      ├────────┤  RW1-aidanh  │                                     
+                                      │        │  10.0.17.16  │                                     
+                                      │        │              │                                     
+                                      │        └──────────────┘                                     
+                                      │                                                             
+                                      │                                                             
+           ┌──────────────────────────▼────────────────────────┐                                    
+           │                      eth0 WAN                     │                                    
+           │                    10.0.17.116/24                 │                                    
+           │                                                   │                                    
+           │                                                   │                                    
+           │                                                   │                                    
+           │                     FW01-aidanh                   │                                    
+           │                                                   │                                    
+           │                                                   │                                    
+           │                                                   │                                    
+           │        172.16.150.2/24      172.16.50.2/29        │                                    
+           │          eth1 LAN              eth2 DMZ           │                                    
+           └──────────────┬─────────────────────┬──────────────┘                                    
+                          │                     │                                                   
+                          │                     │                                                   
+                          │                     └──────────────────────┬───────────────────┬────────
+─────────────┬────────────┘                                            │                   │        
+             │                                                         │                   │        
+             │                                                         │                   │        
+     ┌───────┼────────┐                                        ┌───────┼───────┐   ┌───────┼───────┐
+     │  Ports:        │                                        │  Ports:       │   │  Ports:       │
+     │                │                                        │  80/tcp       │   │  514/tcp      │
+     │                │                                        │  443/tcp      │   │  514/udp      │
+     │                │                                        │               │   │               │
+     │  Services:     │                                        │  Services:    │   │  Services:    │
+     │                │                                        │  HTTPd        │   │  Rsyslog      │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │                │                                        │               │   │               │
+     │  mgmt1-aidanh  │                                        │  WEB1-aidanh  │   │  log1-aidanh  │
+     │  172.16.150.10 │                                        │  172.16.50.3  │   │  172.16.50.5  │
+     │                │                                        │               │   │               │
+     └────────────────┘                                        └───────────────┘   └───────────────┘
+```
