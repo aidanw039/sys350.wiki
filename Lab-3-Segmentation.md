@@ -49,4 +49,46 @@ same as part 1, added ip addressing, hostname, dns, and named super user. Only b
 <img width="1253" height="745" alt="image" src="https://github.com/user-attachments/assets/d8ac2fa6-7632-4557-8dc3-9bbd107b94d8" />
 IP steps were the same as with wks01:
 <img width="1928" height="1699" alt="image" src="https://github.com/user-attachments/assets/28fa9a0d-8946-4515-8723-92387b0c2fc1" />
+## Part 4: adding RIP to fw01 and fw-mgmt
+On fw01:
+```
+set protocols rip interface eth2
+set protocols rip network 172.16.50.0/29
+```
+On fw-mgmt-aidanh:
+```
+set protocols rip interface eth1
+set protocols rip network "172.16.200.0/28"
+```
+after configuration, showing proper routing:
+<img width="1433" height="901" alt="image" src="https://github.com/user-attachments/assets/582e2e74-8f91-4080-a7a1-7e434aec6414" />
+---
+Other things to note:
+took log01-aidanh out back to see the rabbits 😔
+repeated the first half of [this](https://github.com/aidanw039/sys350/wiki/Lab-1-%7C%7C-Routing-&-DMZ#step-3-configuring-web01) to add a rule 30 for nat translation for the mgmt network.
+removed stale rsyslog configurations from fw01 and web01 
+---
+## Part 4: Configuring wazuh
+same as before with other servers, just this time having to use netplan instead of nmtui/`/etc/network/interfaces`. 
+current config:
+```
+network:
+    ethernets:
+        ens18:
+            dhcp4: false
+            dhcp6: false
+            addresses:
+             - 172.16.200.10/28
+            routes:
+             - to: default
+               via: 172.16.200.2
+            nameservers:
+                addresses: [172.16.200.2, 1.1.1.1]
+    version: 2
+```
+**Proof of working networking on wazuh:**
+<img width="1882" height="2069" alt="image" src="https://github.com/user-attachments/assets/76e774b8-30d0-4697-8c57-7164dbfef668" />
+
+
+
 
